@@ -1,0 +1,134 @@
+<main class="page">
+  <header>
+    <h1>Service Centre Queue</h1>
+    <p class="subtitle">Queue order and effective priority are always calculated on the server - nothing here is hard-coded.</p>
+  </header>
+
+  <section *ngIf="errorMessage" class="banner banner-error">{{ errorMessage }}</section>
+  <section *ngIf="infoMessage" class="banner banner-info">{{ infoMessage }}</section>
+
+  <section class="panel">
+    <h2>Add a customer</h2>
+    <form (ngSubmit)="addCustomer()" class="add-form">
+      <label>
+        Name
+        <input type="text" name="name" [(ngModel)]="newCustomer.name" required />
+      </label>
+
+      <label>
+        Service required
+        <input type="text" name="service_required" [(ngModel)]="newCustomer.service_required" required />
+      </label>
+
+      <label>
+        Original priority
+        <select name="original_priority" [(ngModel)]="newCustomer.original_priority">
+          <option value="normal">Normal</option>
+          <option value="priority">Priority</option>
+          <option value="emergency">Emergency</option>
+        </select>
+      </label>
+
+      <button type="submit" [disabled]="submitting">{{ submitting ? 'Adding…' : 'Add to queue' }}</button>
+    </form>
+  </section>
+
+  <section class="panel">
+    <div class="panel-header">
+      <h2>Current queue</h2>
+      <button type="button" (click)="refreshQueue()">Refresh</button>
+    </div>
+
+    <table *ngIf="queue.length; else emptyQueue">
+      <thead>
+        <tr>
+          <th>#</th>
+          <th>Name</th>
+          <th>Service</th>
+          <th>Original priority</th>
+          <th>Effective priority</th>
+          <th>Waiting</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let customer of queue" [class.next-up]="customer.queue_position === 1">
+          <td>{{ customer.queue_position }}</td>
+          <td>
+            {{ customer.name }}
+            <span *ngIf="customer.queue_position === 1" class="badge">Next</span>
+          </td>
+          <td>{{ customer.service_required }}</td>
+          <td>{{ priorityLabel[customer.original_priority] }}</td>
+          <td>
+            <span
+              class="priority-pill"
+              [class.priority-emergency]="customer.effective_priority === 'emergency'"
+              [class.priority-priority]="customer.effective_priority === 'priority'"
+              [class.priority-normal]="customer.effective_priority === 'normal'"
+            >
+              {{ customer.effective_priority ? priorityLabel[customer.effective_priority] : '—' }}
+            </span>
+          </td>
+          <td>{{ customer.waiting_minutes }} min</td>
+          <td class="actions">
+            <button type="button" (click)="changeStatus(customer, 'being_served')">Start serving</button>
+            <button type="button" class="secondary" (click)="changeStatus(customer, 'cancelled')">Cancel</button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+    <ng-template #emptyQueue>
+      <p class="empty">No customers are currently waiting.</p>
+    </ng-template>
+  </section>
+
+  <section class="panel">
+    <div class="panel-header">
+      <h2>All customers</h2>
+      <button type="button" (click)="toggleAllCustomers()">
+        {{ showAllCustomers ? 'Hide' : 'Show all (including Being Served, Completed, Cancelled)' }}
+      </button>
+    </div>
+
+    <table *ngIf="showAllCustomers && allCustomers.length">
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Service</th>
+          <th>Original priority</th>
+          <th>Status</th>
+          <th>Waiting</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let customer of allCustomers">
+          <td>{{ customer.name }}</td>
+          <td>{{ customer.service_required }}</td>
+          <td>{{ priorityLabel[customer.original_priority] }}</td>
+          <td>{{ statusLabel[customer.status] }}</td>
+          <td>{{ customer.waiting_minutes !== null ? customer.waiting_minutes + ' min' : '—' }}</td>
+          <td class="actions">
+            <button
+              *ngIf="customer.status === 'being_served'"
+              type="button"
+              (click)="changeStatus(customer, 'completed')"
+            >
+              Complete
+            </button>
+            <button
+              *ngIf="customer.status === 'being_served'"
+              type="button"
+              class="secondary"
+              (click)="changeStatus(customer, 'waiting')"
+            >
+              Return to waiting
+            </button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+    <p *ngIf="showAllCustomers && !allCustomers.length" class="empty">No customers yet.</p>
+  </section>
+</main>

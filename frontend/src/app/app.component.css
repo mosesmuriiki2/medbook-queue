@@ -1,0 +1,130 @@
+:host {
+  display: block;
+  font-family: system-ui, sans-serif;
+  color: #1a1a1a;
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 1.5rem;
+}
+
+h1 {
+  margin-bottom: 0.25rem;
+}
+
+.subtitle {
+  color: #555;
+  margin-top: 0;
+}
+
+.panel {
+  border: 1px solid #ddd;
+  border-radius: 6px;
+  padding: 1rem 1.25rem;
+  margin-bottom: 1.5rem;
+}
+
+.panel-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.add-form {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  align-items: flex-end;
+}
+
+.add-form label {
+  display: flex;
+  flex-direction: column;
+  font-size: 0.85rem;
+  gap: 0.25rem;
+}
+
+.add-form input,
+.add-form select {
+  padding: 0.4rem;
+  font-size: 1rem;
+}
+
+button {
+  padding: 0.45rem 0.9rem;
+  cursor: pointer;
+}
+
+button.secondary {
+  background: #eee;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 0.75rem;
+}
+
+th, td {
+  text-align: left;
+  padding: 0.5rem;
+  border-bottom: 1px solid #eee;
+}
+
+tr.next-up {
+  background: #fffbe6;
+}
+
+.badge {
+  font-size: 0.7rem;
+  background: #333;
+  color: #fff;
+  padding: 0.1rem 0.4rem;
+  border-radius: 3px;
+  margin-left: 0.4rem;
+}
+
+.priority-pill {
+  padding: 0.15rem 0.5rem;
+  border-radius: 999px;
+  font-size: 0.85rem;
+}
+
+.priority-emergency {
+  background: #fdd;
+  color: #a00;
+}
+
+.priority-priority {
+  background: #ffe9c2;
+  color: #935700;
+}
+
+.priority-normal {
+  background: #e4f3e4;
+  color: #256029;
+}
+
+.actions {
+  display: flex;
+  gap: 0.4rem;
+}
+
+.empty {
+  color: #666;
+}
+
+.banner {
+  padding: 0.6rem 1rem;
+  border-radius: 4px;
+  margin-bottom: 1rem;
+}
+
+.banner-error {
+  background: #fdd;
+  color: #a00;
+}
+
+.banner-info {
+  background: #e4f3e4;
+  color: #256029;
+}
