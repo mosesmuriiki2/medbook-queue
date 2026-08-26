@@ -28,15 +28,13 @@ class CustomerController extends Controller
      */
     public function index(Request $request): JsonResponse
     {
-        $asOf = $this->resolveAsOf($request);
-
         $customers = Customer::query()->orderByDesc('created_at')->orderByDesc('id')->get();
 
-        return response()->json([
-            'data' => CustomerResource::collection($customers)->map(
-                fn (CustomerResource $resource) => $resource->toArray($request)
-            ),
-        ]);
+        $data = $customers->map(
+            fn (Customer $customer) => (new CustomerResource($customer))->toArray($request)
+        );
+
+        return response()->json(['data' => $data]);
     }
 
     /**
